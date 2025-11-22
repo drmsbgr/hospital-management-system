@@ -1,0 +1,36 @@
+# Hospital Appointment Management System (HRYS) Domain Context
+
+## Models
+
+### Doctor
+- Attributes: name (string), specialty (string)
+- Associations: belongs_to User, has_many Appointments, has_many Availabilities
+
+### Patient
+- Attributes: name (string), email (string)
+- Associations: belongs_to User, has_many Appointments
+
+### Appointment
+- Attributes: start_time (datetime), end_time (datetime), status (enum), notes (text)
+- Statuses: pending, confirmed, cancelled
+- Associations: belongs_to Doctor, belongs_to Patient
+- Rules:
+  - Cannot overlap with existing appointments for the same doctor.
+  - Must be within doctor's availability hours.
+
+### Availability
+- Attributes: day_of_week (integer, 0=Sunday), start_hour (time), end_hour (time)
+- Associations: belongs_to Doctor
+
+## API Endpoints
+
+### POST /api/v1/appointments
+- Creates a new appointment.
+- Requires: doctor_id, patient_id, start_time.
+
+### GET /api/v1/doctors/available
+- Lists doctors available on a given date and optional specialty.
+- Params: date, specialty.
+
+### GET /api/v1/appointments/:id
+- Shows appointment details.

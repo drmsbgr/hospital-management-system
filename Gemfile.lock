@@ -252,7 +252,9 @@ GEM
       racc (~> 1.4)
     orm_adapter (0.5.0)
     ostruct (0.6.3)
-    pagy (6.5.0)
+    pagy (43.2.3)
+      json
+      yaml
     parallel (1.27.0)
     parser (3.3.10.0)
       ast (~> 2.4.1)
@@ -424,6 +426,7 @@ GEM
     websocket-extensions (0.1.5)
     xpath (3.2.0)
       nokogiri (~> 1.8)
+    yaml (0.4.0)
     zeitwerk (2.7.3)
 
 PLATFORMS
@@ -448,7 +451,7 @@ DEPENDENCIES
   faker
   jsonapi-serializer
   kamal
-  pagy (~> 6.1)
+  pagy (~> 43.2)
   pg (~> 1.1)
   puma (>= 5.0)
   rails (~> 8.0.4)
